@@ -56,7 +56,6 @@ public class MainActivity extends AppCompatActivity {
         
         setupViews();
         loadCoupleData();
-        checkAndSetupSomeoneTime();
     }
     
     private void setupViews() {
@@ -78,6 +77,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onSuccess(Couple couple) {
                 currentCouple = couple;
+                checkAndSetupSomeoneTime();
                 loadTodayQuestion();
             }
             
