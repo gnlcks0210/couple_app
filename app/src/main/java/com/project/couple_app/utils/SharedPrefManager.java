@@ -2,6 +2,7 @@ package com.project.couple_app.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import java.util.UUID;
 
 public class SharedPrefManager {
     private static final String PREF_NAME = "CoupleAppPrefs";
@@ -54,6 +55,16 @@ public class SharedPrefManager {
     
     public String getUserId() {
         return sharedPreferences.getString(KEY_USER_ID, null);
+    }
+    
+    public String getOrCreateLocalUserId() {
+        String userId = sharedPreferences.getString(KEY_USER_ID, null);
+        if (userId == null) {
+            userId = UUID.randomUUID().toString();
+            editor.putString(KEY_USER_ID, userId);
+            editor.apply();
+        }
+        return userId;
     }
     
     public String getUserName() {

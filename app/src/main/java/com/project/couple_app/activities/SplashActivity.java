@@ -4,12 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.project.couple_app.MainActivity;
 import com.project.couple_app.databinding.ActivitySplashBinding;
-import com.project.couple_app.helpers.FirebaseHelper;
 import com.project.couple_app.utils.SharedPrefManager;
 
 public class SplashActivity extends AppCompatActivity {
@@ -28,20 +28,8 @@ public class SplashActivity extends AppCompatActivity {
     }
     
     private void initializeApp() {
-        FirebaseHelper firebaseHelper = FirebaseHelper.getInstance();
-        
-        firebaseHelper.signInAnonymously(new FirebaseHelper.AuthCallback() {
-            @Override
-            public void onSuccess() {
-                checkUserConnection();
-            }
-            
-            @Override
-            public void onFailure(String error) {
-                // Even if sign in fails, proceed to check connection
-                checkUserConnection();
-            }
-        });
+        // No authentication needed, directly check connection
+        checkUserConnection();
     }
     
     private void checkUserConnection() {

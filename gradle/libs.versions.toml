@@ -8,7 +8,6 @@ material = "1.11.0"
 constraintlayout = "2.1.4"
 firebaseBom = "33.14.0"
 googleServices = "4.4.2"
-materialCalendarView = "2.0.1"
 preference = "1.2.0"
 
 [libraries]
@@ -22,7 +21,6 @@ firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.r
 firebase-database = { group = "com.google.firebase", name = "firebase-database" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
-material-calendar-view = { group = "com.prolificinteractive", name = "material-calendarview", version.ref = "materialCalendarView" }
 androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "preference" }
 
 [plugins]

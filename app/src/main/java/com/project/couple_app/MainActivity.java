@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         
         setSupportActionBar(binding.toolbar);
         
-        firebaseHelper = FirebaseHelper.getInstance();
+        firebaseHelper = FirebaseHelper.getInstance(this);
         prefManager = SharedPrefManager.getInstance(this);
         notificationHelper = new NotificationHelper(this);
         

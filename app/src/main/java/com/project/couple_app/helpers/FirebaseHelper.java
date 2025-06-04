@@ -1,10 +1,6 @@
 package com.project.couple_app.helpers;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.AuthResult;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import android.content.Context;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -13,6 +9,7 @@ import com.google.firebase.database.ValueEventListener;
 import com.project.couple_app.models.Answer;
 import com.project.couple_app.models.Couple;
 import com.project.couple_app.models.Question;
+import com.project.couple_app.utils.SharedPrefManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,20 +19,19 @@ import java.util.Random;
 
 public class FirebaseHelper {
     private static FirebaseHelper instance;
-    private FirebaseAuth auth;
     private FirebaseDatabase database;
     private DatabaseReference databaseRef;
-    private FirebaseUser currentUser;
+    private Context context;
     
-    private FirebaseHelper() {
-        auth = FirebaseAuth.getInstance();
-        database = FirebaseDatabase.getInstance();
+    private FirebaseHelper(Context context) {
+        this.context = context.getApplicationContext();
+        database = FirebaseDatabase.getInstance("https://inhatc-couple-app-default-rtdb.firebaseio.com");
         databaseRef = database.getReference();
     }
     
-    public static synchronized FirebaseHelper getInstance() {
+    public static synchronized FirebaseHelper getInstance(Context context) {
         if (instance == null) {
-            instance = new FirebaseHelper();
+            instance = new FirebaseHelper(context);
         }
         return instance;
     }
@@ -51,17 +47,13 @@ public class FirebaseHelper {
     }
     
     public void signInAnonymously(AuthCallback callback) {
-        auth.signInAnonymously().addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-            @Override
-            public void onComplete(Task<AuthResult> task) {
-                if (task.isSuccessful()) {
-                    currentUser = auth.getCurrentUser();
-                    callback.onSuccess();
-                } else {
-                    callback.onFailure(task.getException().getMessage());
-                }
-            }
-        });
+        // No authentication needed - just ensure we have a local user ID
+        String userId = SharedPrefManager.getInstance(context).getOrCreateLocalUserId();
+        if (userId != null) {
+            callback.onSuccess();
+        } else {
+            callback.onFailure("Failed to create local user ID");
+        }
     }
     
     public String generateConnectionCode() {
@@ -70,8 +62,9 @@ public class FirebaseHelper {
     }
     
     public void createCouple(String userName, DataCallback<Couple> callback) {
-        if (currentUser == null) {
-            callback.onFailure("User not authenticated");
+        String userId = SharedPrefManager.getInstance(context).getOrCreateLocalUserId();
+        if (userId == null) {
+            callback.onFailure("Failed to get user ID");
             return;
         }
         
@@ -79,8 +72,8 @@ public class FirebaseHelper {
         String coupleId = databaseRef.child("couples").push().getKey();
         
         Couple couple = new Couple(coupleId, connectionCode, System.currentTimeMillis());
-        Couple.User user = new Couple.User(currentUser.getUid(), userName, currentUser.getEmail());
-        couple.getUsers().put(currentUser.getUid(), user);
+        Couple.User user = new Couple.User(userId, userName, null);
+        couple.getUsers().put(userId, user);
         
         Map<String, Object> updates = new HashMap<>();
         updates.put("/couples/" + coupleId, couple);
@@ -96,8 +89,9 @@ public class FirebaseHelper {
     }
     
     public void joinCouple(String connectionCode, String userName, DataCallback<Couple> callback) {
-        if (currentUser == null) {
-            callback.onFailure("User not authenticated");
+        String userId = SharedPrefManager.getInstance(context).getOrCreateLocalUserId();
+        if (userId == null) {
+            callback.onFailure("Failed to get user ID");
             return;
         }
         
@@ -132,8 +126,9 @@ public class FirebaseHelper {
                                 return;
                             }
                             
-                            Couple.User user = new Couple.User(currentUser.getUid(), userName, currentUser.getEmail());
-                            couple.getUsers().put(currentUser.getUid(), user);
+                            String userId = SharedPrefManager.getInstance(context).getOrCreateLocalUserId();
+                            Couple.User user = new Couple.User(userId, userName, null);
+                            couple.getUsers().put(userId, user);
                             
                             databaseRef.child("couples").child(coupleId).setValue(couple)
                                     .addOnCompleteListener(task -> {
@@ -262,11 +257,12 @@ public class FirebaseHelper {
                 });
     }
     
-    public FirebaseUser getCurrentUser() {
-        return currentUser;
+    public boolean isAuthenticated() {
+        // Always return true since we don't require authentication
+        return true;
     }
     
     public String getCurrentUserId() {
-        return currentUser != null ? currentUser.getUid() : null;
+        return SharedPrefManager.getInstance(context).getOrCreateLocalUserId();
     }
 }

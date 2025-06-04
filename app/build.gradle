@@ -45,7 +45,6 @@ dependencies {
     implementation libs.androidx.appcompat
     implementation libs.material
     implementation libs.androidx.constraintlayout
-    implementation libs.material.calendar.view
     implementation libs.androidx.preference
     
     testImplementation libs.junit

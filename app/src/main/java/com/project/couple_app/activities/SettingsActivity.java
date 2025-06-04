@@ -62,7 +62,7 @@ public class SettingsActivity extends AppCompatActivity {
             
             prefManager = SharedPrefManager.getInstance(requireContext());
             notificationHelper = new NotificationHelper(requireContext());
-            firebaseHelper = FirebaseHelper.getInstance();
+            firebaseHelper = FirebaseHelper.getInstance(requireContext());
             
             setupPreferences();
         }

@@ -29,7 +29,7 @@ public class CoupleConnectActivity extends AppCompatActivity {
         binding = ActivityCoupleConnectBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         
-        firebaseHelper = FirebaseHelper.getInstance();
+        firebaseHelper = FirebaseHelper.getInstance(this);
         prefManager = SharedPrefManager.getInstance(this);
         
         setupTabs();

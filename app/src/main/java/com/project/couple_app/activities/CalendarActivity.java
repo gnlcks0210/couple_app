@@ -1,20 +1,14 @@
 package com.project.couple_app.activities;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
+import android.widget.DatePicker;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.prolificinteractive.materialcalendarview.CalendarDay;
-import com.prolificinteractive.materialcalendarview.DayViewDecorator;
-import com.prolificinteractive.materialcalendarview.DayViewFacade;
-import com.prolificinteractive.materialcalendarview.MaterialCalendarView;
-import com.prolificinteractive.materialcalendarview.OnDateSelectedListener;
-import com.prolificinteractive.materialcalendarview.spans.DotSpan;
-import com.project.couple_app.R;
 import com.project.couple_app.databinding.ActivityCalendarBinding;
 import com.project.couple_app.databinding.BottomSheetAnswersBinding;
 import com.project.couple_app.helpers.FirebaseHelper;
@@ -24,16 +18,13 @@ import com.project.couple_app.utils.DateUtils;
 import com.project.couple_app.utils.SharedPrefManager;
 
 import java.util.Calendar;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public class CalendarActivity extends AppCompatActivity {
     
     private ActivityCalendarBinding binding;
     private FirebaseHelper firebaseHelper;
     private SharedPrefManager prefManager;
-    private Set<CalendarDay> datesWithAnswers;
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,130 +36,134 @@ public class CalendarActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("Answer History");
         
-        firebaseHelper = FirebaseHelper.getInstance();
+        firebaseHelper = FirebaseHelper.getInstance(this);
         prefManager = SharedPrefManager.getInstance(this);
-        datesWithAnswers = new HashSet<>();
         
         setupCalendar();
-        loadAnswerDates();
     }
     
     private void setupCalendar() {
-        binding.calendarView.setOnDateChangedListener(new OnDateSelectedListener() {
-            @Override
-            public void onDateSelected(MaterialCalendarView widget, CalendarDay date, boolean selected) {
-                if (selected) {
-                    checkDateForAnswers(date);
-                }
-            }
-        });
+        binding.selectDateButton.setOnClickListener(v -> showDatePicker());
         
-        // Set max date to today
-        binding.calendarView.state().edit()
-                .setMaximumDate(CalendarDay.today())
-                .commit();
-        
-        // Set min date to connection date
-        long connectionDate = prefManager.getConnectionDate();
-        if (connectionDate > 0) {
-            Calendar cal = Calendar.getInstance();
-            cal.setTimeInMillis(connectionDate);
-            CalendarDay minDate = CalendarDay.from(cal);
-            binding.calendarView.state().edit()
-                    .setMinimumDate(minDate)
-                    .commit();
-        }
+        // Show current date initially
+        Calendar today = Calendar.getInstance();
+        updateSelectedDate(today);
     }
     
-    private void loadAnswerDates() {
-        // This is a simplified version. In production, you might want to
-        // fetch all dates with answers in a more efficient way
-        binding.progressBar.setVisibility(View.VISIBLE);
-        
-        // For demo purposes, we'll just check the last 30 days
+    private void showDatePicker() {
         Calendar calendar = Calendar.getInstance();
-        long today = calendar.getTimeInMillis();
-        calendar.add(Calendar.DAY_OF_MONTH, -30);
+        long connectionDate = prefManager.getConnectionDate();
         
-        while (calendar.getTimeInMillis() <= today) {
-            String dateStr = DateUtils.formatDate(calendar.getTimeInMillis());
-            checkDateHasAnswers(dateStr);
-            calendar.add(Calendar.DAY_OF_MONTH, 1);
+        DatePickerDialog datePickerDialog = new DatePickerDialog(
+                this,
+                new DatePickerDialog.OnDateSetListener() {
+                    @Override
+                    public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                        Calendar selectedDate = Calendar.getInstance();
+                        selectedDate.set(year, month, dayOfMonth);
+                        updateSelectedDate(selectedDate);
+                        checkDateForAnswers(selectedDate);
+                    }
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+        );
+        
+        // Set date range
+        datePickerDialog.getDatePicker().setMaxDate(System.currentTimeMillis());
+        if (connectionDate > 0) {
+            datePickerDialog.getDatePicker().setMinDate(connectionDate);
         }
         
-        binding.progressBar.setVisibility(View.GONE);
+        datePickerDialog.show();
     }
     
-    private void checkDateHasAnswers(String dateStr) {
-        String coupleId = prefManager.getCoupleId();
-        firebaseHelper.getAnswersForDate(coupleId, dateStr, new FirebaseHelper.DataCallback<List<Answer>>() {
-            @Override
-            public void onSuccess(List<Answer> answers) {
-                if (answers.size() == 2) { // Both partners answered
-                    String[] parts = dateStr.split("-");
-                    CalendarDay day = CalendarDay.from(
-                            Integer.parseInt(parts[0]),
-                            Integer.parseInt(parts[1]) - 1,
-                            Integer.parseInt(parts[2])
-                    );
-                    datesWithAnswers.add(day);
-                    updateCalendarDecorators();
-                }
-            }
-            
-            @Override
-            public void onFailure(String error) {
-                // Ignore individual date failures
-            }
-        });
+    private void updateSelectedDate(Calendar date) {
+        String dateStr = DateUtils.formatDate(date.getTimeInMillis());
+        binding.selectedDateText.setText("Selected Date: " + dateStr);
     }
     
-    private void updateCalendarDecorators() {
-        binding.calendarView.removeDecorators();
-        binding.calendarView.addDecorator(new AnsweredDayDecorator(datesWithAnswers));
-    }
-    
-    private void checkDateForAnswers(CalendarDay date) {
-        String dateStr = String.format("%04d-%02d-%02d", 
-                date.getYear(), date.getMonth() + 1, date.getDay());
+    private void checkDateForAnswers(Calendar selectedDate) {
+        String dateStr = DateUtils.formatDate(selectedDate.getTimeInMillis());
         String coupleId = prefManager.getCoupleId();
         
-        binding.progressBar.setVisibility(View.VISIBLE);
+        binding.progressBar.setVisibility(android.view.View.VISIBLE);
+        binding.noAnswersText.setVisibility(android.view.View.GONE);
+        binding.answersContainer.setVisibility(android.view.View.GONE);
         
         firebaseHelper.getAnswersForDate(coupleId, dateStr, new FirebaseHelper.DataCallback<List<Answer>>() {
             @Override
             public void onSuccess(List<Answer> answers) {
-                binding.progressBar.setVisibility(View.GONE);
+                binding.progressBar.setVisibility(android.view.View.GONE);
                 if (answers.size() == 2) {
-                    showAnswersBottomSheet(date, answers);
+                    showAnswers(selectedDate, answers);
                 } else {
-                    Toast.makeText(CalendarActivity.this, 
-                            "No answers for this date", Toast.LENGTH_SHORT).show();
+                    binding.noAnswersText.setVisibility(android.view.View.VISIBLE);
+                    binding.answersContainer.setVisibility(android.view.View.GONE);
                 }
             }
             
             @Override
             public void onFailure(String error) {
-                binding.progressBar.setVisibility(View.GONE);
+                binding.progressBar.setVisibility(android.view.View.GONE);
+                binding.noAnswersText.setVisibility(android.view.View.VISIBLE);
                 Toast.makeText(CalendarActivity.this, 
                         "Error loading answers: " + error, Toast.LENGTH_LONG).show();
             }
         });
     }
     
-    private void showAnswersBottomSheet(CalendarDay date, List<Answer> answers) {
+    private void showAnswers(Calendar date, List<Answer> answers) {
+        binding.answersContainer.setVisibility(android.view.View.VISIBLE);
+        binding.noAnswersText.setVisibility(android.view.View.GONE);
+        
+        // Calculate day number
+        long connectionDate = prefManager.getConnectionDate();
+        int dayNumber = DateUtils.getDaysBetween(connectionDate, date.getTimeInMillis()) + 1;
+        
+        binding.dayNumberText.setText("Day " + dayNumber);
+        
+        // Load question
+        firebaseHelper.getQuestion(dayNumber > 100 ? ((dayNumber - 1) % 100) + 1 : dayNumber, 
+                new FirebaseHelper.DataCallback<Question>() {
+            @Override
+            public void onSuccess(Question question) {
+                binding.questionText.setText(question.getText());
+            }
+            
+            @Override
+            public void onFailure(String error) {
+                binding.questionText.setText("Question not available");
+            }
+        });
+        
+        // Display answers
+        for (Answer answer : answers) {
+            if (answer.getUserId().equals(firebaseHelper.getCurrentUserId())) {
+                binding.myNameText.setText(answer.getUserName());
+                binding.myAnswerText.setText(answer.getAnswerText());
+            } else {
+                binding.partnerNameText.setText(answer.getUserName());
+                binding.partnerAnswerText.setText(answer.getAnswerText());
+            }
+        }
+        
+        // Set up view details button
+        binding.viewDetailsButton.setOnClickListener(v -> showAnswersBottomSheet(date, answers));
+    }
+    
+    private void showAnswersBottomSheet(Calendar date, List<Answer> answers) {
         BottomSheetDialog bottomSheet = new BottomSheetDialog(this);
         BottomSheetAnswersBinding sheetBinding = BottomSheetAnswersBinding.inflate(getLayoutInflater());
         bottomSheet.setContentView(sheetBinding.getRoot());
         
         // Calculate day number
         long connectionDate = prefManager.getConnectionDate();
-        Calendar cal = Calendar.getInstance();
-        cal.set(date.getYear(), date.getMonth(), date.getDay());
-        int dayNumber = DateUtils.getDaysBetween(connectionDate, cal.getTimeInMillis()) + 1;
+        int dayNumber = DateUtils.getDaysBetween(connectionDate, date.getTimeInMillis()) + 1;
         
         sheetBinding.dateText.setText(String.format("Day %d - %s", 
-                dayNumber, DateUtils.formatDate(cal.getTimeInMillis())));
+                dayNumber, DateUtils.formatDate(date.getTimeInMillis())));
         
         // Load question
         firebaseHelper.getQuestion(dayNumber > 100 ? ((dayNumber - 1) % 100) + 1 : dayNumber, 
@@ -205,24 +200,5 @@ public class CalendarActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
-    }
-    
-    // Custom decorator for days with answers
-    private static class AnsweredDayDecorator implements DayViewDecorator {
-        private final Set<CalendarDay> dates;
-        
-        public AnsweredDayDecorator(Set<CalendarDay> dates) {
-            this.dates = new HashSet<>(dates);
-        }
-        
-        @Override
-        public boolean shouldDecorate(CalendarDay day) {
-            return dates.contains(day);
-        }
-        
-        @Override
-        public void decorate(DayViewFacade view) {
-            view.addSpan(new DotSpan(5, android.graphics.Color.RED));
-        }
     }
 }
