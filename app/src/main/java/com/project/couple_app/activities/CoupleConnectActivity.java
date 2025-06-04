@@ -1,0 +1,198 @@
+package com.project.couple_app.activities;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.tabs.TabLayout;
+import com.project.couple_app.MainActivity;
+import com.project.couple_app.databinding.ActivityCoupleConnectBinding;
+import com.project.couple_app.helpers.FirebaseHelper;
+import com.project.couple_app.models.Couple;
+import com.project.couple_app.utils.SharedPrefManager;
+
+public class CoupleConnectActivity extends AppCompatActivity {
+    
+    private ActivityCoupleConnectBinding binding;
+    private FirebaseHelper firebaseHelper;
+    private SharedPrefManager prefManager;
+    private String generatedCode = "";
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = ActivityCoupleConnectBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        
+        firebaseHelper = FirebaseHelper.getInstance();
+        prefManager = SharedPrefManager.getInstance(this);
+        
+        setupTabs();
+        setupGenerateCodeView();
+        setupEnterCodeView();
+    }
+    
+    private void setupTabs() {
+        binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                if (tab.getPosition() == 0) {
+                    binding.generateCodeLayout.setVisibility(View.VISIBLE);
+                    binding.enterCodeLayout.setVisibility(View.GONE);
+                } else {
+                    binding.generateCodeLayout.setVisibility(View.GONE);
+                    binding.enterCodeLayout.setVisibility(View.VISIBLE);
+                }
+            }
+            
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {}
+            
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {}
+        });
+    }
+    
+    private void setupGenerateCodeView() {
+        binding.generateButton.setOnClickListener(v -> {
+            String userName = binding.userNameInput.getText().toString().trim();
+            if (userName.isEmpty()) {
+                binding.userNameInputLayout.setError("Please enter your name");
+                return;
+            }
+            
+            binding.generateButton.setEnabled(false);
+            binding.progressBar.setVisibility(View.VISIBLE);
+            
+            firebaseHelper.createCouple(userName, new FirebaseHelper.DataCallback<Couple>() {
+                @Override
+                public void onSuccess(Couple couple) {
+                    generatedCode = couple.getConnectionCode();
+                    binding.generatedCodeText.setText(generatedCode);
+                    binding.generatedCodeLayout.setVisibility(View.VISIBLE);
+                    binding.progressBar.setVisibility(View.GONE);
+                    
+                    // Save couple info
+                    prefManager.saveCoupleInfo(
+                            couple.getCoupleId(),
+                            firebaseHelper.getCurrentUserId(),
+                            userName,
+                            couple.getConnectedDate()
+                    );
+                }
+                
+                @Override
+                public void onFailure(String error) {
+                    binding.generateButton.setEnabled(true);
+                    binding.progressBar.setVisibility(View.GONE);
+                    Toast.makeText(CoupleConnectActivity.this, 
+                            "Error: " + error, Toast.LENGTH_LONG).show();
+                }
+            });
+        });
+        
+        binding.shareCodeButton.setOnClickListener(v -> {
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, 
+                    "Join me on Couple App! Use this code: " + generatedCode);
+            startActivity(Intent.createChooser(shareIntent, "Share Code"));
+        });
+    }
+    
+    private void setupEnterCodeView() {
+        // Set up the 6 digit code input
+        TextWatcher codeWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (s.length() == 1 && count == 1) {
+                    // Move to next input
+                    View currentView = getCurrentFocus();
+                    if (currentView == binding.code1) binding.code2.requestFocus();
+                    else if (currentView == binding.code2) binding.code3.requestFocus();
+                    else if (currentView == binding.code3) binding.code4.requestFocus();
+                    else if (currentView == binding.code4) binding.code5.requestFocus();
+                    else if (currentView == binding.code5) binding.code6.requestFocus();
+                }
+            }
+            
+            @Override
+            public void afterTextChanged(Editable s) {
+                checkCodeComplete();
+            }
+        };
+        
+        binding.code1.addTextChangedListener(codeWatcher);
+        binding.code2.addTextChangedListener(codeWatcher);
+        binding.code3.addTextChangedListener(codeWatcher);
+        binding.code4.addTextChangedListener(codeWatcher);
+        binding.code5.addTextChangedListener(codeWatcher);
+        binding.code6.addTextChangedListener(codeWatcher);
+        
+        binding.joinButton.setOnClickListener(v -> joinWithCode());
+    }
+    
+    private void checkCodeComplete() {
+        String code = binding.code1.getText().toString() +
+                     binding.code2.getText().toString() +
+                     binding.code3.getText().toString() +
+                     binding.code4.getText().toString() +
+                     binding.code5.getText().toString() +
+                     binding.code6.getText().toString();
+        
+        binding.joinButton.setEnabled(code.length() == 6 && 
+                !binding.partnerNameInput.getText().toString().trim().isEmpty());
+    }
+    
+    private void joinWithCode() {
+        String partnerName = binding.partnerNameInput.getText().toString().trim();
+        if (partnerName.isEmpty()) {
+            binding.partnerNameInputLayout.setError("Please enter your name");
+            return;
+        }
+        
+        String code = binding.code1.getText().toString() +
+                     binding.code2.getText().toString() +
+                     binding.code3.getText().toString() +
+                     binding.code4.getText().toString() +
+                     binding.code5.getText().toString() +
+                     binding.code6.getText().toString();
+        
+        binding.joinButton.setEnabled(false);
+        binding.progressBar2.setVisibility(View.VISIBLE);
+        
+        firebaseHelper.joinCouple(code, partnerName, new FirebaseHelper.DataCallback<Couple>() {
+            @Override
+            public void onSuccess(Couple couple) {
+                // Save couple info
+                prefManager.saveCoupleInfo(
+                        couple.getCoupleId(),
+                        firebaseHelper.getCurrentUserId(),
+                        partnerName,
+                        couple.getConnectedDate()
+                );
+                
+                // Navigate to main activity
+                Intent intent = new Intent(CoupleConnectActivity.this, MainActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+            }
+            
+            @Override
+            public void onFailure(String error) {
+                binding.joinButton.setEnabled(true);
+                binding.progressBar2.setVisibility(View.GONE);
+                Toast.makeText(CoupleConnectActivity.this, 
+                        "Error: " + error, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        android:title="Notifications"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="someone_time"
+            android:title="Someone Time"
+            android:summary="Not set"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:key="notifications_enabled"
+            android:title="Enable Notifications"
+            android:summary="Receive daily reminders at Someone Time"
+            android:defaultValue="true"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="Account"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="account_info"
+            android:title="Your Name"
+            android:summary=""
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="connection_info"
+            android:title="Connection Status"
+            android:summary=""
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="disconnect"
+            android:title="Disconnect from Partner"
+            android:summary="Remove all data and start over"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="About"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="about"
+            android:title="Couple App"
+            android:summary="Version 1.0"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

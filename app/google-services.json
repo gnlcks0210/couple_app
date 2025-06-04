@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "201951806227",
+    "firebase_url": "https://inhatc-couple-app-default-rtdb.firebaseio.com",
+    "project_id": "inhatc-couple-app",
+    "storage_bucket": "inhatc-couple-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:201951806227:android:77559ca5eeaa78d2a510e6",
+        "android_client_info": {
+          "package_name": "com.project.couple_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTrxrkH1nuc5deQGs4Bt9cyIfG65CjOLw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
