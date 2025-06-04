@@ -3,56 +3,56 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
-        android:title="Notifications"
+        android:title="@string/notifications_category"
         app:iconSpaceReserved="false">
 
         <Preference
             android:key="someone_time"
-            android:title="Someone Time"
-            android:summary="Not set"
+            android:title="@string/someone_time"
+            android:summary="@string/not_set_yet"
             app:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
             android:key="notifications_enabled"
-            android:title="Enable Notifications"
-            android:summary="Receive daily reminders at Someone Time"
+            android:title="@string/enable_notifications"
+            android:summary="@string/notifications_summary"
             android:defaultValue="true"
             app:iconSpaceReserved="false" />
 
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:title="Account"
+        android:title="@string/account_category"
         app:iconSpaceReserved="false">
 
         <Preference
             android:key="account_info"
-            android:title="Your Name"
+            android:title="@string/your_name_pref"
             android:summary=""
             app:iconSpaceReserved="false" />
 
         <Preference
             android:key="connection_info"
-            android:title="Connection Status"
+            android:title="@string/connection_status"
             android:summary=""
             app:iconSpaceReserved="false" />
 
         <Preference
             android:key="disconnect"
-            android:title="Disconnect from Partner"
-            android:summary="Remove all data and start over"
+            android:title="@string/disconnect_from_partner"
+            android:summary="@string/disconnect_summary"
             app:iconSpaceReserved="false" />
 
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:title="About"
+        android:title="@string/about_category"
         app:iconSpaceReserved="false">
 
         <Preference
             android:key="about"
-            android:title="Couple App"
-            android:summary="Version 1.0"
+            android:title="@string/app_name"
+            android:summary="@string/version"
             app:iconSpaceReserved="false" />
 
     </PreferenceCategory>

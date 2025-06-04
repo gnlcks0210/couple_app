@@ -16,6 +16,7 @@ import com.project.couple_app.models.Answer;
 import com.project.couple_app.models.Question;
 import com.project.couple_app.utils.DateUtils;
 import com.project.couple_app.utils.SharedPrefManager;
+import com.project.couple_app.R;
 
 import java.util.Calendar;
 import java.util.List;
@@ -34,7 +35,7 @@ public class CalendarActivity extends AppCompatActivity {
         
         setSupportActionBar(binding.toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Answer History");
+        getSupportActionBar().setTitle(R.string.navigation_calendar);
         
         firebaseHelper = FirebaseHelper.getInstance(this);
         prefManager = SharedPrefManager.getInstance(this);
@@ -81,7 +82,7 @@ public class CalendarActivity extends AppCompatActivity {
     
     private void updateSelectedDate(Calendar date) {
         String dateStr = DateUtils.formatDate(date.getTimeInMillis());
-        binding.selectedDateText.setText("Selected Date: " + dateStr);
+        binding.selectedDateText.setText(dateStr);
     }
     
     private void checkDateForAnswers(Calendar selectedDate) {
@@ -109,7 +110,7 @@ public class CalendarActivity extends AppCompatActivity {
                 binding.progressBar.setVisibility(android.view.View.GONE);
                 binding.noAnswersText.setVisibility(android.view.View.VISIBLE);
                 Toast.makeText(CalendarActivity.this, 
-                        "Error loading answers: " + error, Toast.LENGTH_LONG).show();
+                        getString(R.string.error_loading_data, error), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -122,7 +123,7 @@ public class CalendarActivity extends AppCompatActivity {
         long connectionDate = prefManager.getConnectionDate();
         int dayNumber = DateUtils.getDaysBetween(connectionDate, date.getTimeInMillis()) + 1;
         
-        binding.dayNumberText.setText("Day " + dayNumber);
+        binding.dayNumberText.setText(getString(R.string.day_format, dayNumber));
         
         // Load question
         firebaseHelper.getQuestion(dayNumber > 100 ? ((dayNumber - 1) % 100) + 1 : dayNumber, 
@@ -134,7 +135,7 @@ public class CalendarActivity extends AppCompatActivity {
             
             @Override
             public void onFailure(String error) {
-                binding.questionText.setText("Question not available");
+                binding.questionText.setText(getString(R.string.no_answers_for_date));
             }
         });
         
@@ -162,7 +163,7 @@ public class CalendarActivity extends AppCompatActivity {
         long connectionDate = prefManager.getConnectionDate();
         int dayNumber = DateUtils.getDaysBetween(connectionDate, date.getTimeInMillis()) + 1;
         
-        sheetBinding.dateText.setText(String.format("Day %d - %s", 
+        sheetBinding.dateText.setText(String.format(getString(R.string.day_format) + " - %s", 
                 dayNumber, DateUtils.formatDate(date.getTimeInMillis())));
         
         // Load question
@@ -175,7 +176,7 @@ public class CalendarActivity extends AppCompatActivity {
             
             @Override
             public void onFailure(String error) {
-                sheetBinding.questionText.setText("Question not available");
+                sheetBinding.questionText.setText(getString(R.string.no_answers_for_date));
             }
         });
         

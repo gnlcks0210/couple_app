@@ -193,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
     private void submitAnswer() {
         String answerText = binding.answerInput.getText().toString().trim();
         if (answerText.isEmpty()) {
-            binding.answerInputLayout.setError("Please enter your answer");
+            binding.answerInputLayout.setError(getString(R.string.please_enter_answer));
             return;
         }
         

@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.tabs.TabLayout;
 import com.project.couple_app.MainActivity;
+import com.project.couple_app.R;
 import com.project.couple_app.databinding.ActivityCoupleConnectBinding;
 import com.project.couple_app.helpers.FirebaseHelper;
 import com.project.couple_app.models.Couple;
@@ -62,7 +63,7 @@ public class CoupleConnectActivity extends AppCompatActivity {
         binding.generateButton.setOnClickListener(v -> {
             String userName = binding.userNameInput.getText().toString().trim();
             if (userName.isEmpty()) {
-                binding.userNameInputLayout.setError("Please enter your name");
+                binding.userNameInputLayout.setError(getString(R.string.please_enter_your_name));
                 return;
             }
             
@@ -91,7 +92,7 @@ public class CoupleConnectActivity extends AppCompatActivity {
                     binding.generateButton.setEnabled(true);
                     binding.progressBar.setVisibility(View.GONE);
                     Toast.makeText(CoupleConnectActivity.this, 
-                            "Error: " + error, Toast.LENGTH_LONG).show();
+                            getString(R.string.error_loading_data, error), Toast.LENGTH_LONG).show();
                 }
             });
         });
@@ -100,8 +101,8 @@ public class CoupleConnectActivity extends AppCompatActivity {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_TEXT, 
-                    "Join me on Couple App! Use this code: " + generatedCode);
-            startActivity(Intent.createChooser(shareIntent, "Share Code"));
+                    getString(R.string.share_code_message, generatedCode));
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_code)));
         });
     }
     
@@ -155,7 +156,7 @@ public class CoupleConnectActivity extends AppCompatActivity {
     private void joinWithCode() {
         String partnerName = binding.partnerNameInput.getText().toString().trim();
         if (partnerName.isEmpty()) {
-            binding.partnerNameInputLayout.setError("Please enter your name");
+            binding.partnerNameInputLayout.setError(getString(R.string.please_enter_your_name));
             return;
         }
         
@@ -191,7 +192,7 @@ public class CoupleConnectActivity extends AppCompatActivity {
                 binding.joinButton.setEnabled(true);
                 binding.progressBar2.setVisibility(View.GONE);
                 Toast.makeText(CoupleConnectActivity.this, 
-                        "Error: " + error, Toast.LENGTH_LONG).show();
+                        getString(R.string.error_loading_data, error), Toast.LENGTH_LONG).show();
             }
         });
     }

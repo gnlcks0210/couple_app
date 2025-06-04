@@ -9,7 +9,7 @@
         android:id="@+id/dateText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Day 1 - 2024-01-01"
+        android:text="@string/day_format"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textAlignment="center"
@@ -18,7 +18,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Question:"
+        android:text="@string/question_label"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
 
@@ -33,7 +33,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Answers:"
+        android:text="@string/answers_label"
         android:textStyle="bold"
         android:layout_marginBottom="16dp" />
 
@@ -50,7 +50,7 @@
             android:id="@+id/myNameText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Me"
+            android:text="@string/me"
             android:textStyle="bold"
             android:textColor="?attr/colorPrimary" />
 
@@ -81,7 +81,7 @@
             android:id="@+id/partnerNameText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Partner"
+            android:text="@string/partner"
             android:textStyle="bold"
             android:textColor="?attr/colorSecondary" />
 

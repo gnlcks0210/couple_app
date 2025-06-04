@@ -44,7 +44,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Select a Date"
+                        android:text="@string/select_date"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="16dp" />
@@ -53,7 +53,7 @@
                         android:id="@+id/selectedDateText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Selected Date: "
+                        android:text="@string/select_date"
                         android:textSize="16sp"
                         android:layout_marginBottom="16dp" />
 
@@ -61,7 +61,7 @@
                         android:id="@+id/selectDateButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Select Date"
+                        android:text="@string/select_date"
                         android:drawableStart="@android:drawable/ic_menu_my_calendar"
                         android:drawablePadding="8dp" />
 
@@ -81,7 +81,7 @@
                 android:id="@+id/noAnswersText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="No answers found for this date"
+                android:text="@string/no_answers_for_date"
                 android:textSize="16sp"
                 android:textAlignment="center"
                 android:visibility="gone"
@@ -105,7 +105,7 @@
                         android:id="@+id/dayNumberText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Day 1"
+                        android:text="@string/day_format"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:textAlignment="center"
@@ -114,7 +114,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Question:"
+                        android:text="@string/question_label"
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp" />
 
@@ -129,7 +129,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Answers:"
+                        android:text="@string/answers_label"
                         android:textStyle="bold"
                         android:layout_marginBottom="16dp" />
 
@@ -146,7 +146,7 @@
                             android:id="@+id/myNameText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Me"
+                            android:text="@string/me"
                             android:textStyle="bold"
                             android:textColor="?attr/colorPrimary" />
 
@@ -179,7 +179,7 @@
                             android:id="@+id/partnerNameText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Partner"
+                            android:text="@string/partner"
                             android:textStyle="bold"
                             android:textColor="?attr/colorSecondary" />
 
@@ -198,7 +198,7 @@
                         android:id="@+id/viewDetailsButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="View Full Answers"
+                        android:text="@string/view_answers"
                         android:layout_marginTop="16dp"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 

@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
-            app:title="Connect with Partner"
+            app:title="@string/connect_with_partner"
             app:titleTextColor="@android:color/white" />
 
         <com.google.android.material.tabs.TabLayout
@@ -25,12 +25,12 @@
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Generate Code" />
+                android:text="@string/generate_code" />
 
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Enter Code" />
+                android:text="@string/enter_code" />
 
         </com.google.android.material.tabs.TabLayout>
 
@@ -47,7 +47,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Create a connection code"
+            android:text="@string/create_connection_code"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -55,7 +55,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Generate a code and share it with your partner"
+            android:text="@string/generate_code_description"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
 
@@ -64,7 +64,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:hint="Your Name"
+            android:hint="@string/your_name"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -79,7 +79,7 @@
             android:id="@+id/generateButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Generate Code"
+            android:text="@string/generate"
             android:layout_marginBottom="24dp" />
 
         <LinearLayout
@@ -93,14 +93,14 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Your Connection Code:"
+                android:text="@string/your_connection_code"
                 android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/generatedCodeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="000000"
+                android:text="@string/code_placeholder"
                 android:textSize="36sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.2"
@@ -111,7 +111,7 @@
                 android:id="@+id/shareCodeButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Share Code"
+                android:text="@string/share_code"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
         </LinearLayout>
@@ -137,7 +137,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Enter connection code"
+            android:text="@string/enter_connection_code"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -145,7 +145,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Enter the code shared by your partner"
+            android:text="@string/enter_code_description"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
 
@@ -154,7 +154,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:hint="Your Name"
+            android:hint="@string/your_name"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -244,7 +244,7 @@
             android:id="@+id/joinButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Join"
+            android:text="@string/join"
             android:enabled="false" />
 
         <ProgressBar

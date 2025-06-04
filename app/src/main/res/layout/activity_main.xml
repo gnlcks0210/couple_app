@@ -13,7 +13,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
-            app:title="Couple App"
+            app:title="@string/couple_app"
             app:titleTextColor="@android:color/white" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -39,7 +39,7 @@
                 android:id="@+id/dayNumberText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Day 1"
+                android:text="@string/day_format"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:textAlignment="center"
@@ -62,7 +62,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Today's Question"
+                        android:text="@string/todays_question"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp" />
@@ -99,7 +99,7 @@
                         android:id="@+id/answerInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Your Answer"
+                        android:hint="@string/your_answer"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -116,7 +116,7 @@
                         android:id="@+id/submitButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Submit Answer"
+                        android:text="@string/submit_answer"
                         android:layout_marginTop="16dp" />
 
                     <ProgressBar
@@ -156,7 +156,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Waiting for your partner to answer..."
+                        android:text="@string/waiting_for_partner"
                         android:textSize="16sp"
                         android:textAlignment="center" />
 
@@ -183,7 +183,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Your Answers"
+                        android:text="@string/your_answers"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="16dp" />
@@ -201,7 +201,7 @@
                             android:id="@+id/myNameText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Me"
+                            android:text="@string/me"
                             android:textStyle="bold"
                             android:textColor="?attr/colorPrimary" />
 
@@ -232,7 +232,7 @@
                             android:id="@+id/partnerNameText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Partner"
+                            android:text="@string/partner"
                             android:textStyle="bold"
                             android:textColor="?attr/colorSecondary" />
 

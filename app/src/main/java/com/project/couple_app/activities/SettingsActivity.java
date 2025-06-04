@@ -31,7 +31,7 @@ public class SettingsActivity extends AppCompatActivity {
         
         setSupportActionBar(binding.toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Settings");
+        getSupportActionBar().setTitle(R.string.settings);
         
         if (savedInstanceState == null) {
             getSupportFragmentManager()
@@ -75,7 +75,7 @@ public class SettingsActivity extends AppCompatActivity {
                 if (someoneTime != null) {
                     someoneTimePref.setSummary(someoneTime);
                 } else {
-                    someoneTimePref.setSummary("Not set");
+                    someoneTimePref.setSummary(getString(R.string.not_set_yet));
                 }
                 someoneTimePref.setEnabled(false); // Cannot be changed
             }
@@ -114,7 +114,7 @@ public class SettingsActivity extends AppCompatActivity {
                 long connectionDate = prefManager.getConnectionDate();
                 if (connectionDate > 0) {
                     String dateStr = com.project.couple_app.utils.DateUtils.formatDate(connectionDate);
-                    connectionPref.setSummary("Connected since " + dateStr);
+                    connectionPref.setSummary(getString(R.string.connected_since_format, dateStr));
                 }
             }
             
@@ -130,21 +130,21 @@ public class SettingsActivity extends AppCompatActivity {
             // About preference
             Preference aboutPref = findPreference("about");
             if (aboutPref != null) {
-                aboutPref.setSummary("Version 1.0");
+                aboutPref.setSummary(getString(R.string.version));
             }
         }
         
         private void showDisconnectDialog() {
             new AlertDialog.Builder(requireContext())
-                    .setTitle("Disconnect from Partner")
-                    .setMessage("Are you sure you want to disconnect? This will remove all your data and cannot be undone.")
-                    .setPositiveButton("Disconnect", new DialogInterface.OnClickListener() {
+                    .setTitle(getString(R.string.disconnect_title))
+                    .setMessage(getString(R.string.disconnect_message))
+                    .setPositiveButton(getString(R.string.disconnect_confirm), new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
                             disconnect();
                         }
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(getString(R.string.cancel), null)
                     .show();
         }
         
@@ -158,7 +158,7 @@ public class SettingsActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             
-            Toast.makeText(requireContext(), "Disconnected successfully", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), getString(R.string.disconnected_successfully), Toast.LENGTH_SHORT).show();
         }
     }
 }
