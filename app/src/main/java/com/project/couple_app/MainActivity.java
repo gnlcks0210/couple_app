@@ -3,13 +3,13 @@ package com.project.couple_app;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -58,10 +58,33 @@ public class MainActivity extends AppCompatActivity {
         loadCoupleData();
     }
     
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reset navigation to home when returning to this activity
+        binding.bottomNavigation.setSelectedItemId(R.id.navigation_home);
+    }
+    
     private void setupViews() {
         binding.submitButton.setOnClickListener(v -> submitAnswer());
-        binding.calendarButton.setOnClickListener(v -> {
-            startActivity(new Intent(this, CalendarActivity.class));
+        
+        // Setup bottom navigation
+        binding.bottomNavigation.setSelectedItemId(R.id.navigation_home);
+        binding.bottomNavigation.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            
+            if (itemId == R.id.navigation_home) {
+                // Already on home, do nothing
+                return true;
+            } else if (itemId == R.id.navigation_calendar) {
+                startActivity(new Intent(this, CalendarActivity.class));
+                return false; // Don't update selection since we're navigating away
+            } else if (itemId == R.id.navigation_settings) {
+                startActivity(new Intent(this, SettingsActivity.class));
+                return false; // Don't update selection since we're navigating away
+            }
+            
+            return false;
         });
     }
     
@@ -292,20 +315,6 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
     
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main_menu, menu);
-        return true;
-    }
-    
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_settings) {
-            startActivity(new Intent(this, SettingsActivity.class));
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
     
     @Override
     protected void onDestroy() {
