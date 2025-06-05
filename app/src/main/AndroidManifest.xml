@@ -44,17 +44,6 @@
             android:exported="false"
             android:theme="@style/Theme.Couple_app" />
         
-        <!-- Calendar Activity -->
-        <activity
-            android:name=".activities.CalendarActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Couple_app" />
-        
-        <!-- Settings Activity -->
-        <activity
-            android:name=".activities.SettingsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Couple_app" />
         
         <!-- Notification Receiver -->
         <receiver
