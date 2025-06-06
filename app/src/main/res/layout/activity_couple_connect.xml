@@ -138,6 +138,33 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:visibility="gone" />
+            
+        <!-- Waiting for partner view -->
+        <LinearLayout
+            android:id="@+id/waitingView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/glass_card_background"
+            android:padding="16dp"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:visibility="gone">
+            
+            <ProgressBar
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:indeterminateTint="@color/accent_lavender"
+                android:layout_marginEnd="12dp" />
+                
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/waiting_for_partner_connection"
+                android:textAppearance="@style/TextAppearance.GlassApp.Body1"
+                android:textSize="14sp" />
+        
+        </LinearLayout>
 
     </LinearLayout>
 

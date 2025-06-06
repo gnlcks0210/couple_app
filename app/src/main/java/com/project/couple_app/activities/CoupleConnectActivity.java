@@ -10,6 +10,11 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.tabs.TabLayout;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.project.couple_app.MainActivity;
 import com.project.couple_app.R;
 import com.project.couple_app.databinding.ActivityCoupleConnectBinding;
@@ -23,6 +28,12 @@ public class CoupleConnectActivity extends AppCompatActivity {
     private FirebaseHelper firebaseHelper;
     private SharedPrefManager prefManager;
     private String generatedCode = "";
+    
+    // Real-time partner connection detection
+    private DatabaseReference coupleRef;
+    private ValueEventListener partnerListener;
+    private View waitingView;
+    private String currentCoupleId;
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -85,6 +96,10 @@ public class CoupleConnectActivity extends AppCompatActivity {
                             userName,
                             couple.getConnectedDate()
                     );
+                    
+                    // Start listening for partner to join
+                    currentCoupleId = couple.getCoupleId();
+                    startListeningForPartner();
                 }
                 
                 @Override
@@ -195,5 +210,76 @@ public class CoupleConnectActivity extends AppCompatActivity {
                         getString(R.string.error_loading_data, error), Toast.LENGTH_LONG).show();
             }
         });
+    }
+    
+    private void startListeningForPartner() {
+        // Show waiting view
+        binding.waitingView.setVisibility(View.VISIBLE);
+        
+        // Create reference to couple's users node
+        coupleRef = FirebaseDatabase.getInstance()
+                .getReference("couples")
+                .child(currentCoupleId)
+                .child("users");
+        
+        // Create listener for partner joining
+        partnerListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                if (snapshot.exists() && snapshot.getChildrenCount() == 2) {
+                    // Partner has joined!
+                    String partnerId = null;
+                    String partnerName = null;
+                    
+                    // Find partner's info
+                    for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                        String userId = userSnapshot.getKey();
+                        if (!userId.equals(firebaseHelper.getCurrentUserId())) {
+                            partnerId = userId;
+                            partnerName = userSnapshot.child("name").getValue(String.class);
+                            break;
+                        }
+                    }
+                    
+                    if (partnerId != null && partnerName != null) {
+                        // Hide waiting view
+                        binding.waitingView.setVisibility(View.GONE);
+                        
+                        // Remove listener before transitioning
+                        if (coupleRef != null && partnerListener != null) {
+                            coupleRef.removeEventListener(partnerListener);
+                        }
+                        
+                        // Navigate to main activity
+                        Intent intent = new Intent(CoupleConnectActivity.this, MainActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    }
+                }
+            }
+            
+            @Override
+            public void onCancelled(DatabaseError error) {
+                // Hide waiting view
+                binding.waitingView.setVisibility(View.GONE);
+                Toast.makeText(CoupleConnectActivity.this, 
+                        getString(R.string.error_loading_data, error.getMessage()), 
+                        Toast.LENGTH_LONG).show();
+            }
+        };
+        
+        // Start listening
+        coupleRef.addValueEventListener(partnerListener);
+    }
+    
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        
+        // Clean up listener to prevent memory leaks
+        if (coupleRef != null && partnerListener != null) {
+            coupleRef.removeEventListener(partnerListener);
+        }
     }
 }

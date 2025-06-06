@@ -25,6 +25,7 @@
     <string name="set_someone_time_description">매일 알림을 받을 시간을 선택하세요</string>
     <string name="partner_answered_notification_title">파트너가 답변했어요!</string>
     <string name="partner_answered_notification_text">오늘의 질문에 대한 파트너의 답변을 확인해보세요.</string>
+    <string name="waiting_for_partner_connection">파트너 연결을 기다리는 중...</string>
     
     <!-- Calendar Activity -->
     <string name="select_date">날짜 선택</string>
