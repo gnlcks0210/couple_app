@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@android:color/white" />
-    <stroke
-        android:width="2dp"
-        android:color="@color/design_default_color_primary" />
-    <corners android:radius="8dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Shadow -->
+    <item>
+        <shape>
+            <solid android:color="@color/glass_shadow" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <!-- Glass background -->
+    <item
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:top="1dp">
+        <shape>
+            <solid android:color="@color/glass_surface_light" />
+            <stroke
+                android:width="1.5dp"
+                android:color="@color/glass_border" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</layer-list>

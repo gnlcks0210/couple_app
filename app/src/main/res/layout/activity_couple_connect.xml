@@ -3,24 +3,34 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@drawable/gradient_background_sweep"
+    android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="@drawable/glass_card_background"
             app:title="@string/connect_with_partner"
-            app:titleTextColor="@android:color/white" />
+            app:titleTextColor="@color/text_primary_glass"
+            app:titleTextAppearance="@style/TextAppearance.GlassApp.Headline2" />
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tabLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:background="@drawable/glass_card_background"
+            app:tabTextColor="@color/text_secondary_glass"
+            app:tabSelectedTextColor="@color/text_primary_glass"
+            app:tabIndicatorColor="@color/accent_lavender"
+            app:tabRippleColor="@color/button_glass_ripple">
 
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
@@ -48,6 +58,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/create_connection_code"
+            android:textAppearance="@style/TextAppearance.GlassApp.Headline2"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -56,6 +67,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/generate_code_description"
+            android:textAppearance="@style/TextAppearance.GlassApp.Body1"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
 
@@ -65,7 +77,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:hint="@string/your_name"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            style="@style/Widget.GlassApp.TextInputLayout">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/userNameInput"
@@ -80,6 +92,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/generate"
+            style="@style/Widget.GlassApp.Button.Primary"
             android:layout_marginBottom="24dp" />
 
         <LinearLayout
@@ -94,6 +107,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/your_connection_code"
+                android:textAppearance="@style/TextAppearance.GlassApp.Body1"
                 android:textSize="16sp" />
 
             <TextView
@@ -101,9 +115,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/code_placeholder"
+                android:textAppearance="@style/TextAppearance.GlassApp.Headline1"
                 android:textSize="36sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.2"
+                android:textColor="@color/accent_lavender"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp" />
 
@@ -112,7 +128,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/share_code"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+                style="@style/Widget.GlassApp.Button.TextButton" />
 
         </LinearLayout>
 
@@ -138,6 +154,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/enter_connection_code"
+            android:textAppearance="@style/TextAppearance.GlassApp.Headline2"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -146,6 +163,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/enter_code_description"
+            android:textAppearance="@style/TextAppearance.GlassApp.Body1"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
 
@@ -155,7 +173,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
             android:hint="@string/your_name"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            style="@style/Widget.GlassApp.TextInputLayout">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/partnerNameInput"
@@ -245,6 +263,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/join"
+            style="@style/Widget.GlassApp.Button.Primary"
             android:enabled="false" />
 
         <ProgressBar

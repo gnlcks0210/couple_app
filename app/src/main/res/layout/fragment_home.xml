@@ -16,9 +16,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/day_format"
+            android:textAppearance="@style/TextAppearance.GlassApp.Headline1"
             android:textSize="24sp"
             android:textStyle="bold"
             android:textAlignment="center"
+            android:textColor="@color/accent_lavender"
             android:layout_marginBottom="16dp" />
 
         <!-- Question Card -->
@@ -26,8 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="8dp">
+            style="@style/Widget.GlassApp.CardView.Elevated">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -39,6 +40,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/todays_question"
+                    android:textAppearance="@style/TextAppearance.GlassApp.Headline2"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp" />
@@ -61,8 +63,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="8dp"
+            style="@style/Widget.GlassApp.CardView"
             android:visibility="gone">
 
             <LinearLayout
@@ -76,7 +77,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/your_answer"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.GlassApp.TextInputLayout">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/answerInput"
@@ -93,6 +94,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/submit_answer"
+                    style="@style/Widget.GlassApp.Button.Primary"
                     android:layout_marginTop="16dp" />
 
                 <ProgressBar
@@ -113,8 +115,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="8dp"
+            style="@style/Widget.GlassApp.CardView"
             android:visibility="gone">
 
             <LinearLayout
@@ -146,8 +147,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="8dp"
+            style="@style/Widget.GlassApp.CardView.Elevated"
             android:visibility="gone">
 
             <LinearLayout
@@ -160,6 +160,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/your_answers"
+                    android:textAppearance="@style/TextAppearance.GlassApp.Headline2"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginBottom="16dp" />
@@ -193,7 +194,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@android:color/darker_gray"
+                    android:background="@color/glass_border"
                     android:layout_marginVertical="8dp" />
 
                 <!-- Partner Answer -->

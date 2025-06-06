@@ -3,22 +3,26 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@drawable/glass_card_elevated"
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/dateText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/day_format"
+        android:textAppearance="@style/TextAppearance.GlassApp.Headline1"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textAlignment="center"
+        android:textColor="@color/accent_lavender"
         android:layout_marginBottom="16dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/question_label"
+        android:textAppearance="@style/TextAppearance.GlassApp.Body1"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
 
@@ -34,6 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/answers_label"
+        android:textAppearance="@style/TextAppearance.GlassApp.Body1"
         android:textStyle="bold"
         android:layout_marginBottom="16dp" />
 
@@ -66,7 +71,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@android:color/darker_gray"
+        android:background="@color/glass_border"
         android:layout_marginVertical="8dp" />
 
     <!-- Partner Answer -->

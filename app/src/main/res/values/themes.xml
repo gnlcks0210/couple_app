@@ -3,14 +3,43 @@
     <!-- Base application theme -->
     <style name="Theme.Couple_app" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Primary brand color -->
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorPrimary">@color/accent_lavender</item>
+        <item name="colorPrimaryVariant">@color/accent_pink</item>
         <item name="colorOnPrimary">@color/white</item>
         <!-- Secondary brand color -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSecondary">@color/accent_sky</item>
+        <item name="colorSecondaryVariant">@color/accent_mint</item>
+        <item name="colorOnSecondary">@color/text_primary_glass</item>
         <!-- Status bar color -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        
+        <!-- Window background -->
+        <item name="android:windowBackground">@drawable/gradient_background_main</item>
+        
+        <!-- Default text appearances -->
+        <item name="textAppearanceHeadline1">@style/TextAppearance.GlassApp.Headline1</item>
+        <item name="textAppearanceHeadline2">@style/TextAppearance.GlassApp.Headline2</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.GlassApp.Body1</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.GlassApp.Body2</item>
+        
+        <!-- Component styles -->
+        <item name="materialButtonStyle">@style/Widget.GlassApp.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.GlassApp.CardView</item>
+        <item name="bottomNavigationStyle">@style/Widget.GlassApp.BottomNavigationView</item>
+        <item name="textInputStyle">@style/Widget.GlassApp.TextInputLayout</item>
+        
+        <!-- Surface colors -->
+        <item name="colorSurface">@color/glass_surface</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
+        <item name="colorOnSurface">@color/text_primary_glass</item>
+        
+        <!-- Navigation bar color -->
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    
+    <!-- Glassmorphic theme variant -->
+    <style name="Theme.Couple_app.Glassmorphic" parent="Theme.Couple_app">
+        <item name="android:windowBackground">@drawable/gradient_background_radial</item>
     </style>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base gradient -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="45"
+                android:startColor="@color/gradient_start"
+                android:endColor="@color/gradient_accent"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Overlay for depth -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="225"
+                android:startColor="#1AFFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>
