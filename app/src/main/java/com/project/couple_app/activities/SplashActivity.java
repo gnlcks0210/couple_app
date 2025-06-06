@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.project.couple_app.MainActivity;
 import com.project.couple_app.databinding.ActivitySplashBinding;
+import com.project.couple_app.utils.NotificationHelper;
 import com.project.couple_app.utils.SharedPrefManager;
 
 public class SplashActivity extends AppCompatActivity {
@@ -28,6 +29,10 @@ public class SplashActivity extends AppCompatActivity {
     }
     
     private void initializeApp() {
+        // Schedule midnight refresh
+        NotificationHelper notificationHelper = new NotificationHelper(this);
+        notificationHelper.scheduleMidnightRefresh();
+        
         // No authentication needed, directly check connection
         checkUserConnection();
     }

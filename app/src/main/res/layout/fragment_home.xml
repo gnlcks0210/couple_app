@@ -50,6 +50,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text=""
+                    android:textColor="@color/black"
                     android:textSize="18sp"
                     android:lineSpacingExtra="4dp" />
 
@@ -147,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            style="@style/Widget.GlassApp.CardView.Elevated"
+            style="@style/Widget.GlassApp.CardView.Solid"
             android:visibility="gone">
 
             <LinearLayout
@@ -187,6 +188,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textColor="@color/black"
+                        android:textSize="15sp"
                         android:layout_marginTop="4dp" />
 
                 </LinearLayout>
@@ -218,6 +221,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text=""
+                        android:textColor="@color/black"
+                        android:textSize="15sp"
                         android:layout_marginTop="4dp" />
 
                 </LinearLayout>

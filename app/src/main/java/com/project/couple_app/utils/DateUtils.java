@@ -105,4 +105,13 @@ public class DateUtils {
     public static int getCurrentDayNumber(long connectionDate) {
         return getDaysSince(connectionDate);
     }
+    
+    public static boolean hasDateChanged(String lastCheckedDate) {
+        String currentDate = getCurrentDate();
+        return !currentDate.equals(lastCheckedDate);
+    }
+    
+    public static long getNextMidnightTimestamp() {
+        return getMidnightTimestamp();
+    }
 }

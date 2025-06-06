@@ -13,6 +13,8 @@ public class SharedPrefManager {
     private static final String KEY_NOTIFICATION_ENABLED = "notification_enabled";
     private static final String KEY_IS_CONNECTED = "is_connected";
     private static final String KEY_CONNECTION_DATE = "connection_date";
+    private static final String KEY_LAST_REFRESH_DATE = "last_refresh_date";
+    private static final String KEY_LAST_CHECKED_DATE = "last_checked_date";
     
     private static SharedPrefManager instance;
     private SharedPreferences sharedPreferences;
@@ -85,6 +87,24 @@ public class SharedPrefManager {
     
     public long getConnectionDate() {
         return sharedPreferences.getLong(KEY_CONNECTION_DATE, 0);
+    }
+    
+    public void saveLastRefreshDate(long timestamp) {
+        editor.putLong(KEY_LAST_REFRESH_DATE, timestamp);
+        editor.apply();
+    }
+    
+    public long getLastRefreshDate() {
+        return sharedPreferences.getLong(KEY_LAST_REFRESH_DATE, 0);
+    }
+    
+    public void saveLastCheckedDate(String date) {
+        editor.putString(KEY_LAST_CHECKED_DATE, date);
+        editor.apply();
+    }
+    
+    public String getLastCheckedDate() {
+        return sharedPreferences.getString(KEY_LAST_CHECKED_DATE, "");
     }
     
     public void clearAll() {

@@ -19,6 +19,7 @@ public class NotificationHelper {
     private static final String CHANNEL_DESC = "Notifications for daily couple questions";
     public static final int NOTIFICATION_ID = 1001;
     public static final int ALARM_REQUEST_CODE = 2001;
+    public static final int MIDNIGHT_ALARM_REQUEST_CODE = 2002;
     
     private Context context;
     private NotificationManager notificationManager;
@@ -99,6 +100,44 @@ public class NotificationHelper {
         PendingIntent pendingIntent = PendingIntent.getBroadcast(
                 context,
                 ALARM_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        
+        alarmManager.cancel(pendingIntent);
+    }
+    
+    public void scheduleMidnightRefresh() {
+        long triggerTime = DateUtils.getMidnightTimestamp();
+        
+        Intent intent = new Intent(context, com.project.couple_app.receivers.MidnightRefreshReceiver.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                context,
+                MIDNIGHT_ALARM_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    triggerTime,
+                    pendingIntent
+            );
+        } else {
+            alarmManager.setExact(
+                    AlarmManager.RTC_WAKEUP,
+                    triggerTime,
+                    pendingIntent
+            );
+        }
+    }
+    
+    public void cancelMidnightRefresh() {
+        Intent intent = new Intent(context, com.project.couple_app.receivers.MidnightRefreshReceiver.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                context,
+                MIDNIGHT_ALARM_REQUEST_CODE,
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );

@@ -1,6 +1,10 @@
 package com.project.couple_app.fragments;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -21,6 +26,7 @@ import com.project.couple_app.helpers.FirebaseHelper;
 import com.project.couple_app.models.Answer;
 import com.project.couple_app.models.Couple;
 import com.project.couple_app.models.Question;
+import com.project.couple_app.receivers.MidnightRefreshReceiver;
 import com.project.couple_app.utils.DateUtils;
 import com.project.couple_app.utils.NotificationHelper;
 import com.project.couple_app.utils.SharedPrefManager;
@@ -41,6 +47,14 @@ public class HomeFragment extends Fragment {
     private Answer myAnswer;
     private Answer partnerAnswer;
     private ValueEventListener partnerAnswerListener;
+    private String lastCheckedDate;
+    
+    private final BroadcastReceiver midnightRefreshReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            refreshDailyQuestion();
+        }
+    };
     
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -64,6 +78,25 @@ public class HomeFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         setupViews();
         loadCoupleData();
+    }
+    
+    @Override
+    public void onResume() {
+        super.onResume();
+        checkDateChange();
+        
+        // Register midnight refresh receiver
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
+                midnightRefreshReceiver,
+                new IntentFilter(MidnightRefreshReceiver.ACTION_MIDNIGHT_REFRESH)
+        );
+    }
+    
+    @Override
+    public void onPause() {
+        super.onPause();
+        // Unregister midnight refresh receiver
+        LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(midnightRefreshReceiver);
     }
     
     private void setupViews() {
@@ -270,6 +303,35 @@ public class HomeFragment extends Fragment {
         }
     }
     
+    private void checkDateChange() {
+        String currentDate = DateUtils.getCurrentDate();
+        String savedLastCheckedDate = prefManager.getLastCheckedDate();
+        
+        if (!currentDate.equals(savedLastCheckedDate)) {
+            // Date has changed, refresh the question
+            prefManager.saveLastCheckedDate(currentDate);
+            refreshDailyQuestion();
+        }
+    }
+    
+    private void refreshDailyQuestion() {
+        // Reset answer states
+        hasAnsweredToday = false;
+        partnerHasAnswered = false;
+        myAnswer = null;
+        partnerAnswer = null;
+        
+        // Clear UI
+        binding.answerInput.setText("");
+        binding.answerInputLayout.setError(null);
+        binding.submitButton.setEnabled(true);
+        
+        // Reload question and check answers
+        if (currentCouple != null) {
+            loadTodayQuestion();
+        }
+    }
+    
     private void showSomeoneTimeDialog() {
         TimePickerDialog dialog = new TimePickerDialog(requireContext(), new TimePickerDialog.OnTimeSetListener() {
             @Override
@@ -312,6 +374,15 @@ public class HomeFragment extends Fragment {
             }
         }
         binding = null;
+    }
+    
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        // Save the current date as last checked
+        if (prefManager != null) {
+            prefManager.saveLastCheckedDate(DateUtils.getCurrentDate());
+        }
     }
     
     // Custom TimePickerDialog class
