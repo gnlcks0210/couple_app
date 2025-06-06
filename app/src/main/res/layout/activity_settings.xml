@@ -19,7 +19,7 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@drawable/glass_card_background"
             app:titleTextColor="@color/text_primary_glass"
-            app:titleTextAppearance="@style/TextAppearance.GlassApp.Headline2" />
+            app:titleTextAppearance="@style/TextAppearance.GlassApp.ToolbarTitle" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

@@ -59,6 +59,16 @@
         <item name="android:shadowRadius">3</item>
     </style>
     
+    <!-- Toolbar Title Style - Smaller size -->
+    <style name="TextAppearance.GlassApp.ToolbarTitle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textColor">@color/text_primary_glass</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:shadowColor">@color/glass_shadow</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">2</item>
+    </style>
+    
     <style name="TextAppearance.GlassApp.Body1" parent="TextAppearance.MaterialComponents.Body1">
         <item name="android:textColor">@color/text_primary_glass</item>
         <item name="android:shadowColor">@color/glass_shadow</item>

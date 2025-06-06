@@ -20,7 +20,7 @@
             android:background="@drawable/glass_card_background"
             app:title="@string/connect_with_partner"
             app:titleTextColor="@color/text_primary_glass"
-            app:titleTextAppearance="@style/TextAppearance.GlassApp.Headline2" />
+            app:titleTextAppearance="@style/TextAppearance.GlassApp.ToolbarTitle" />
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tabLayout"
